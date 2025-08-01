@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whatever Cinema - Romantic Movie Night</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles-container" id="particles-js"></div>
+    
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h2>Welcome to <span class="room-name">Whatever Cinema</span></h2>
+            <p class="subtitle">A romantic movie night for two</p>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Your name" required>
+                <input type="password" id="password" placeholder="Enter password" required>
+                <button type="submit">Enter</button>
+            </form>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <header>
+            <h1>Whatever Cinema</h1>
+            <div class="user-info">
+                <span id="currentUser"></span>
+                <span id="otherUser"></span>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="movie-container">
+                <div class="upload-section" id="uploadSection">
+                    <h3>Upload a Movie</h3>
+                    <form id="uploadForm">
+                        <input type="file" id="movieUpload" accept=".mp4" required>
+                        <button type="submit">Upload & Play</button>
+                    </form>
+                </div>
+                <video id="moviePlayer" controls></video>
+            </div>
+
+            <div class="video-call-container">
+                <div class="video-call">
+                    <video id="localVideo" autoplay muted></video>
+                    <video id="remoteVideo" autoplay></video>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Type a sweet message...">
+                <button id="sendMessage">❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/particles.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/videoSync.js"></script>
+    <script src="js/videoCall.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
